@@ -161,10 +161,14 @@ namespace edm {
 
         branchesActivate(TypeID(typeid(HepMCProduct)).friendlyClassName(), std::string(""), tag, label);
         bool makeCrossingFrame = pset.getUntrackedParameter<bool>("makeCrossingFrame", false);
+        bool makePCrossingFrame = pset.getUntrackedParameter<bool>("makePCrossingFrame", false);
         if (makeCrossingFrame) {
           workersObjects_.push_back(new MixingWorker<HepMCProduct>(
-              minBunch_, maxBunch_, bunchSpace_, std::string(""), label, labelCF, maxNbSources_, tag, tagCF, tags));
+              minBunch_, maxBunch_, bunchSpace_, std::string(""), label, labelCF, maxNbSources_, tag, tagCF, tags, makePCrossingFrame));
           produces<CrossingFrame<HepMCProduct> >(label);
+          if (makePCrossingFrame) {
+            produces<PCrossingFrame<HepMCProduct> >(label);
+          }
         }
         consumes<HepMCProduct>(tag);
 

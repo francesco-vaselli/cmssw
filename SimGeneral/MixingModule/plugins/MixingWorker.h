@@ -86,7 +86,8 @@ namespace edm {
                  int maxNbSources,
                  InputTag &tag,
                  InputTag &tagCF,
-                 std::vector<InputTag> const &tags)
+                 std::vector<InputTag> const &tags,
+                 bool makePCrossingFrame = false)
         : MixingWorkerBase(),
           minBunch_(minBunch),
           maxBunch_(maxBunch),
@@ -95,7 +96,7 @@ namespace edm {
           label_(label),
           labelCF_(labelCF),
           maxNbSources_(maxNbSources),
-          makePCrossingFrame_(false),
+          makePCrossingFrame_(makePCrossingFrame),
           tag_(tag),
           tagSignal_(tagCF),
           allTags_(tags),
